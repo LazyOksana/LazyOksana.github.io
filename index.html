@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《突襲：暗影傳說》公會戰術工具中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #0b0c12;
+      --bg-panel: #151722;
+      --bg-card: #1c1f2e;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent-abyss: #8b5cf6;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #10b981;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(139, 92, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 8%, rgba(59, 130, 246, 0.12), transparent 38%),
+        var(--bg-void);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-header {
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(11, 12, 18, 0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4c1d95, #1e3a8a);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .status-pill {
+      font-size: 0.76rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .hero-banner {
+      padding: 44px 0 28px;
+      text-align: center;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #f3f4f6, #ddd6fe, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-banner p {
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.94rem;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      padding: 16px 0 48px;
+    }
+
+    .tool-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+    }
+
+    .tool-card.live {
+      border-color: rgba(139, 92, 246, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .tool-card.live:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-abyss);
+      box-shadow: 0 14px 34px rgba(139, 92, 246, 0.22);
+    }
+
+    .tool-card.planned {
+      opacity: 0.7;
+      border-style: dashed;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-live {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .badge-soon {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .card-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(59, 130, 246, 0.25));
+      color: #f5f3ff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .card-btn:hover:not(:disabled) {
+      filter: brightness(1.15);
+    }
+
+    .card-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border-subtle);
+      padding: 18px 0;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e1b2e;
+      border: 1px solid var(--accent-abyss);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-header">
+    <div class="container">
+      <div class="nav-bar">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">⚔️</div>
+          <div>
+            <div class="brand-title">RAID 公會戰術工具中心</div>
+            <div class="brand-sub">RAID: Shadow Legends · 專屬協作與配隊工具入口</div>
+          </div>
+        </div>
+        <span class="status-pill">🟢 GitHub Pages 靜態託管</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <h1>公會戰術協作與配隊工具箱</h1>
+      <p>整合深淵吞噬者三人組隊、公會副本規劃與戰術速查。免註冊登入，搭配 Discord 專屬代號即可快速協作。</p>
+    </section>
+
+    <section class="tools-grid" aria-label="公會工具列表">
+      <!-- 已上線工具卡片 1：深淵吞噬者（請確認 data-target 與您的 Repo 名稱一致） -->
+      <article class="tool-card live">
+        <div class="card-top">
+          <div class="card-icon" aria-hidden="true">👁️</div>
+          <span class="badge badge-live">● 已上線</span>
+        </div>
+        <h2 class="card-title">深淵吞噬者 · 三人組隊協調器</h2>
+        <p class="card-desc">
+          專為 12.00 版本設計的 6 格即時選角模擬器。支援 1,056 位全圖鑑、28 天鎖定池管理、戰前親和/靈氣自動體檢、三色眼睛速查與熱門選角排行榜。
+        </p>
+        <div class="tag-row">
+          <span class="tag">三人即時同步</span>
+          <span class="tag">28 天鎖定池</span>
+          <span class="tag">戰前自動體檢</span>
+        </div>
+        <button type="button" class="card-btn" data-target="./abyss-devourer/">🚀 開啟深淵吞噬者協調器</button>
+      </article>
+
+      <!-- 擴充範本卡片 2：未來新增工具時，將 planned 改為 live、移除 disabled 並填入 data-target="./repo-name/" -->
+      <article class="tool-card planned">
+        <div class="card-top">
+          <div class="card-icon" aria-hidden="true">🐍</div>
+          <span class="badge badge-soon">規劃中</span>
+        </div>
+        <h2 class="card-title">九頭蛇 (Hydra) 陣容與鑰匙規劃</h2>
+        <p class="card-desc">
+          預留給未來的九頭蛇每週三把鑰匙配隊紀錄、各難度傷害目標追蹤與六頭機制速查工具。
+        </p>
+        <div class="tag-row">
+          <span class="tag">3 隊配置</span>
+          <span class="tag">機制速查</span>
+        </div>
+        <button type="button" class="card-btn" disabled>敬請期待</button>
+      </article>
+
+      <!-- 擴充範本卡片 3 -->
+      <article class="tool-card planned">
+        <div class="card-top">
+          <div class="card-icon" aria-hidden="true">🦁</div>
+          <span class="badge badge-soon">規劃中</span>
+        </div>
+        <h2 class="card-title">奇美拉 (Chimera) 試煉速查表</h2>
+        <p class="card-desc">
+          預留給未來的奇美拉四型態切換試煉（Trials）條件對照與公會成員攻略筆記。
+        </p>
+        <div class="tag-row">
+          <span class="tag">試煉條件</span>
+          <span class="tag">型態對照</span>
+        </div>
+        <button type="button" class="card-btn" disabled>敬請期待</button>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      《突襲：暗影傳說》公會戰術工具中心 · 部署前請確認各卡片的 <code>data-target</code> 對應您的 GitHub Repo 名稱
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    document.querySelectorAll('[data-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        if (window.location.protocol.startsWith('http')) {
+          window.location.href = target;
+        } else {
+          showToast(`部署至 GitHub Pages 後，將導向 ${target}`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
